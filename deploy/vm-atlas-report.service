@@ -1,0 +1,28 @@
+[Unit]
+Description=Send this VM's status to VM Atlas
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Root is needed to read docker, the journal and app data. The sandbox below makes the whole disk read-only
+# except the reporter's own cache, and nothing listens for commands.
+EnvironmentFile=/etc/vm-atlas/report.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+StateDirectory=vm-atlas-report
+StateDirectoryMode=0700
+ExecStart=/usr/bin/python3 /usr/local/lib/vm-atlas/report.py
+TimeoutStartSec=150
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+MemoryMax=96M
+CPUQuota=50%

@@ -1,0 +1,12 @@
+{
+  "vm": "web-01",
+  "url": "https://vms.example.com/api/report",
+  "data": [
+    {"name": "Uploads", "about": "Pictures sent by customers", "kind": "files", "path": "/srv/shop/uploads"},
+    {"name": "Docker images", "kind": "dir", "path": "/var/lib/containerd"},
+    {"name": "Shop database", "kind": "sqlite", "path": "/var/lib/shop/shop.sqlite3",
+     "counts": {"Orders": "SELECT COUNT(*) FROM orders"}},
+    {"name": "Redis", "about": "Job queue", "kind": "redis", "path": "/var/lib/redis",
+     "host": "127.0.0.1", "port": 6379, "conf": "/etc/redis/redis.conf"}
+  ]
+}

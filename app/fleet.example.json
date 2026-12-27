@@ -1,0 +1,19 @@
+{
+  "links": [
+    {"name": "Web shop", "about": "Example app", "url": "https://shop.example.com/", "vm": "web-01"},
+    {"name": "Uptime", "about": "Uptime monitor", "url": "https://uptime.example.com/", "vm": "monitor-01"}
+  ],
+  "known_ips": {
+    "100.64.0.20": "your laptop"
+  },
+  "vms": [
+    {"id": "web-01", "purpose": "Web shop and its API", "place": "London", "provider": "Cloud A",
+     "address": "10.0.0.11", "public_ip": "203.0.113.11", "ssh": "ssh admin@web-01"},
+    {"id": "db-01", "purpose": "Database and queue", "place": "London", "provider": "Cloud A",
+     "address": "10.0.0.12", "public_ip": "None", "ssh": "ssh -J admin@web-01 admin@10.0.0.12"},
+    {"id": "dns-01", "purpose": "Ad-blocking DNS", "place": "Paris", "provider": "Cloud B",
+     "address": "10.1.0.11", "public_ip": "198.51.100.11", "ssh": "ssh admin@dns-01"},
+    {"id": "monitor-01", "purpose": "Uptime monitor", "place": "Paris", "provider": "Cloud B",
+     "address": "10.1.0.12", "public_ip": "198.51.100.12", "ssh": "ssh admin@monitor-01"}
+  ]
+}

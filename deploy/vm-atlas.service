@@ -1,0 +1,32 @@
+[Unit]
+Description=VM Atlas (private VM dashboard)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=vm-atlas
+Group=vm-atlas
+StateDirectory=vm-atlas
+StateDirectoryMode=0700
+# ACCESS_TEAM, ACCESS_AUD, ACCESS_EMAIL. The server refuses to start without them.
+EnvironmentFile=/etc/vm-atlas/server.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /opt/vm-atlas/current/server.py --db /var/lib/vm-atlas/vm-atlas.sqlite3 --tokens /etc/vm-atlas/tokens.json --port 8780
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+MemoryMax=96M
+CPUQuota=30%
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

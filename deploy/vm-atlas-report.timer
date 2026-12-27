@@ -1,0 +1,10 @@
+[Unit]
+Description=Send this VM's status to VM Atlas every minute
+
+[Timer]
+OnCalendar=*:*:00
+RandomizedDelaySec=20
+AccuracySec=5
+
+[Install]
+WantedBy=timers.target
